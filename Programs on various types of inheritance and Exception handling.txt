@@ -1,0 +1,90 @@
+SINGLE LEVEL INHERITANCE -
+class Person {
+    String name;
+    int age;
+    void acceptDetails(String n, int a) {
+        name = n;
+        age = a;
+    }
+    void displayDetails() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+    }
+}
+class Student extends Person {
+    int rollNo;
+    String course;
+    void acceptStudentDetails(String n, int a, int r, String c) {
+        acceptDetails(n, a);
+        rollNo = r;
+        course = c;
+    }
+    void displayStudentDetails() {
+        displayDetails();
+        System.out.println("Roll No: " + rollNo);
+        System.out.println("Course: " + course);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.acceptStudentDetails("Deepak", 20, 101, "Computer Science");
+        s1.displayStudentDetails();
+    }
+}
+
+
+
+MULTILEVEL INHERITANCE -
+
+class Person {
+    String name;
+    int age;
+
+    void acceptDetails(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void displayDetails() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+    }
+}
+
+class Student extends Person {
+    String course;
+
+    void setCourse(String c) {
+        course = c;
+    }
+
+    void showCourse() {
+        System.out.println("Course: " + course);
+    }
+}
+
+class Exam extends Student {
+    int marks;
+
+    void setMarks(int m) {
+        marks = m;
+    }
+
+    void showResult() {
+        System.out.println("Marks: " + marks);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Exam e1 = new Exam();
+        e1.acceptDetails("Spandan", 37);
+        e1.setCourse("CS & IT");
+        e1.setMarks(85);
+        e1.displayDetails();
+        e1.showCourse();
+        e1.showResult();
+    }
+}
+

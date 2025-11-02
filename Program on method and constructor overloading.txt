@@ -1,0 +1,61 @@
+METHOD OVERLOADING - 
+public class Main {
+    static class Calculator {
+        int add(int a, int b) {
+            return a + b;
+        }
+
+        int add(int a, int b, int c) {
+            return a + b + c;
+        }
+
+        double add(double a, double b) {
+            return a + b;
+        }
+
+        String add(String a, int b) {
+            return a + b;
+        }
+    }
+
+    public static void main(String[] args) {
+        Calculator calc = new Calculator();
+        System.out.println("Sum of 2 integers: " + calc.add(10, 20));
+        System.out.println("Sum of 3 integers: " + calc.add(5, 15, 25));
+        System.out.println("Sum of 2 doubles: " + calc.add(12.5, 7.5));
+        System.out.println("String and int: " + calc.add("Number:", 50));
+    }
+}
+
+CONSTRUCTOR OVERLOADING - 
+public class Main {
+    static class Box {
+        double width, height, depth;
+        Box(double w, double h, double d) {
+            width = w;
+            height = h;
+            depth = d;
+        }
+        Box() {
+            width = height = depth = 0;
+        }
+        Box(double len) {
+            width = height = depth = len;
+        }
+        double volume() {
+            return width * height * depth;
+        }
+    }
+    public static void main(String[] args) {
+        Box mybox1 = new Box(10, 20, 15);
+        Box mybox2 = new Box();
+        Box mycube = new Box(7);
+        double vol;
+        vol = mybox1.volume();
+        System.out.println("Volume of mybox1 is " + vol);
+        vol = mybox2.volume();
+        System.out.println("Volume of mybox2 is " + vol);
+        vol = mycube.volume();
+        System.out.println("Volume of mycube is " + vol);
+    }
+}
